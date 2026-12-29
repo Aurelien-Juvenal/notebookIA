@@ -1,6 +1,7 @@
 import os
 import shutil
 from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from app.rag_engine import index_pdf, generate_answer
 
@@ -8,6 +9,15 @@ app = FastAPI(
     title="RAG Document Assistant API",
     description="API pour indexer des PDF et répondre aux questions via RAG",
     version="1.0.0",
+)
+
+# --- CORS : autorise le Space Static Hugging Face à appeler l'API ---
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
