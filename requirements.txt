@@ -2,9 +2,7 @@ fastapi
 uvicorn
 python-multipart
 pypdf
-sentence-transformers
-faiss-cpu
-numpy
+rank-bm25
 groq
 requests
 python-dotenv
